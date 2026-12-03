@@ -3,7 +3,7 @@
    Seuls les énoncés et propositions des questions sont indexés, jamais les réponses ni les explications (réservées aux abonnés). */
 (function(){
 "use strict";
-const $ = id => document.getElementById("rc" + id);
+const $ = id => document.getElementById("rch" + id);
 const byId = id => document.getElementById(id);
 const CDN = {
   pdf: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
@@ -187,7 +187,7 @@ function dansCadre(idCadre, fichier, action){
   const fr = byId(idCadre);
   attendre(() => {
     const w = fr.contentWindow, d = fr.contentDocument;
-    if (!d || d.rcAncien || d.readyState !== "complete" ||!w.location.pathname.endsWith(fichier)) return false;
+    if (!d || d.rchAncien || d.readyState !== "complete" ||!w.location.pathname.endsWith(fichier)) return false;
     setTimeout(() => action(d, w), 250);
     return true;
   });
@@ -329,7 +329,7 @@ const PAGES = {
       x.d.forEach((q, i) => seg(d, "Question " + (i + 1), joindre(q.c || [], q.q, q.o.length > 2 ? q.o : []), () => {
         quitter(); window.SF_OPEN = x.id;
         const fr = byId("sfFrame");   // la page doit être rechargée pour ouvrir l'examen demandé
-        if (fr.getAttribute("src")){ fr.contentDocument.rcAncien = true; fr.removeAttribute("src"); }
+        if (fr.getAttribute("src")){ fr.contentDocument.rchAncien = true; fr.removeAttribute("src"); }
         byId("goSf").click();
         dansCadre("sfFrame", "sage-femme.html", f => { window.SF_OPEN = null; viser(f.body, sansBalises(q.q)); });
       }));
@@ -508,12 +508,12 @@ function afficher(suite){
   etat(`${tout.length} passage(s) trouvé(s). ${note}${suite}${manque}`);
   let affiches = 0;
   const plus = document.createElement("button");
-  plus.type = "button"; plus.className = "rcBtn"; plus.textContent = "Afficher la suite";
+  plus.type = "button"; plus.className = "rchBtn"; plus.textContent = "Afficher la suite";
   function lot(){
     plus.remove();
     for (const x of liste.slice(affiches, affiches += 30)){
-      const art = document.createElement("article"); art.className = "rcRes";
-      const h = document.createElement("div"); h.className = "rcTete";
+      const art = document.createElement("article"); art.className = "rchRes";
+      const h = document.createElement("div"); h.className = "rchTete";
       const nom = document.createElement("b"); nom.textContent = x.d.nom;
       const lieu = document.createElement("span"); lieu.textContent = [x.d.cat, x.s.lieu].filter(Boolean).join(" · ");
       h.append(nom, lieu);
@@ -521,13 +521,13 @@ function afficher(suite){
       const cache = x.s.reserve && !hasAnyAccess();
       if (cache) p.textContent = "🔒 Mentionné dans cette rubrique. Contenu réservé aux abonnés.";
       else surligner(p, x.s.texte, x.s._n.pos, x.plages, entier);
-      const actions = document.createElement("div"); actions.className = "rcActions";
+      const actions = document.createElement("div"); actions.className = "rchActions";
       if (x.s.ouvrir){
-        const o = document.createElement("button"); o.type = "button"; o.className = "rcBtn plein"; o.textContent = "Ouvrir →";
+        const o = document.createElement("button"); o.type = "button"; o.className = "rchBtn plein"; o.textContent = "Ouvrir →";
         o.onclick = x.s.ouvrir; actions.append(o);
       }
       if (!cache && x.s.texte.length > 280){
-        const b = document.createElement("button"); b.type = "button"; b.className = "rcBtn"; b.textContent = "Voir tout le passage";
+        const b = document.createElement("button"); b.type = "button"; b.className = "rchBtn"; b.textContent = "Voir tout le passage";
         b.onclick = () => { entier = !entier; b.textContent = entier ? "Réduire" : "Voir tout le passage"; surligner(p, x.s.texte, x.s._n.pos, x.plages, entier); };
         actions.append(b);
       }
@@ -540,14 +540,14 @@ function afficher(suite){
 const relancer = () => rechercher(derniere.texte, derniere.fichier);
 
 /* ---------- Navigation ---------- */
-const sec = byId("rc"), retour = byId("rcRetour");
+const sec = byId("rch"), retour = byId("rchRetour");
 let hauteur = 0;
 function seulement(id){ document.querySelectorAll("body>section, #app").forEach(e => e.hidden = e.id !== id); }
-function entrer(){ seulement("rc"); retour.hidden = true; scrollTo(0, 0); preparer(); }
+function entrer(){ seulement("rch"); retour.hidden = true; scrollTo(0, 0); preparer(); }
 function quitter(){ if (!sec.hidden) hauteur = scrollY; seulement("home"); retour.hidden = false; scrollTo(0, 0); }
 retour.onclick = () => {
   if (!byId("de").hidden) byId("deBack").click();     // arrête le minuteur du sujet ouvert
-  seulement("rc"); retour.hidden = true; scrollTo(0, hauteur);
+  seulement("rch"); retour.hidden = true; scrollTo(0, hauteur);
 };
 $("Back").onclick = () => { seulement("home"); retour.hidden = true; scrollTo(0, 0); };
 
@@ -560,7 +560,7 @@ function afficherDocs(){
   $("Docs").replaceChildren(...mesFichiers.map(d => {
     const li = document.createElement("li"), s = document.createElement("span"), b = document.createElement("button");
     s.textContent = `📄 ${d.nom} (${d.segments.length} passages)`;
-    b.type = "button"; b.className = "rcBtn"; b.textContent = "Retirer";
+    b.type = "button"; b.className = "rchBtn"; b.textContent = "Retirer";
     b.onclick = async () => { mesFichiers = mesFichiers.filter(x => x !== d); await memoriser(st => st.delete(d.nom)); afficherDocs(); relancer(); };
     li.append(s, b); return li;
   }));
@@ -569,7 +569,7 @@ let occupe = false;
 async function tache(fn){
   if (occupe) return etat("Une lecture est déjà en cours, patientez…");
   occupe = true;
-  const boutons = sec.querySelectorAll("#rcForm button, #rcImport, #rcRelancer");
+  const boutons = sec.querySelectorAll("#rchForm button, #rchImport, #rchRelancer");
   boutons.forEach(b => b.disabled = true);
   try{ await fn(); }
   catch(e){ etat("Erreur : " + (e.message || e)); }
@@ -657,12 +657,12 @@ $("Photo").onclick = () => {
 
 
 /* Barre de l'accueil */
-byId("rcAccueil").onsubmit = e => {
+byId("rchAccueil").onsubmit = e => {
   e.preventDefault();
-  const v = byId("rcAccueilQ").value; entrer(); $("Q").value = v; $("Lu").hidden = true; rechercher(v);
+  const v = byId("rchAccueilQ").value; entrer(); $("Q").value = v; $("Lu").hidden = true; rechercher(v);
 };
-byId("rcAccueilFichier").onclick = () => { entrer(); $("Fichier").click(); };
-byId("rcAccueilCamera").onclick = () => { entrer(); $("Camera").click(); };
+byId("rchAccueilFichier").onclick = () => { entrer(); $("Fichier").click(); };
+byId("rchAccueilCamera").onclick = () => { entrer(); $("Camera").click(); };
 
 (async () => { (await memoriser(st => st.getAll()) || []).forEach(ajouter); afficherDocs(); })();
 })();
