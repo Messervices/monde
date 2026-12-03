@@ -11,7 +11,6 @@ Site de préparation au diplôme d'État **IDE et SF** : exercices corrigés (QC
 | `script.js` | Logique : navigation, correction des exercices, affichage des cours |
 | `access.js` | Codes d'accès (empreintes SHA-256) par licence, tarifs et contact de l'administrateur |
 | `generer-code.html` | Page de l'administrateur pour créer un nouveau code et son empreinte |
-| `recherche.js` + `recherche.css` | Barre de **recherche** de l'accueil : texte saisi, fichier / image ou photo (caméra). Liste les endroits où le mot ou le texte est mentionné (sujets D.E, exercices, cours, Mes cours, Sage-femme, fiches) avec un bouton « Ouvrir ». Le contenu est lu directement dans le site : un nouveau sujet ajouté au moteur D.E est trouvé automatiquement. Les réponses et explications ne sont pas indexées. Lecture des images, PDF, Word et ZIP : connexion Internet nécessaire |
 | `data.js` | Sommaire (49 épreuves) et exercices corrigés (3 253 questions) |
 | `cours.js` | Cours rédigés (HTML + schémas SVG originaux) |
 | `de.js` | Page classée par **année → antenne → matière** (l'année vient du champ `y` du sujet, sinon de l'année écrite dans son titre ; les sujets de septembre 2026 des 5 antennes sont ajoutés en bas du bloc de données, les questions sans correction ont `a:[]` et sont signalées « correction en cours de rédaction »). Sujets du Diplôme d'État (D.E) d'Abidjan, Abengourou, Daloa, Aboisso, Man, Korhogo et Agboville (blocs B 2026, versions A, C et D) (bouton **SUJET D.E L3** de l'accueil) |
@@ -43,6 +42,7 @@ Site de préparation au diplôme d'État **IDE et SF** : exercices corrigés (QC
 | `cours-pdf/` | Déposer ici les PDF des cours ; les noms attendus sont listés dans `LISEZ-MOI.txt` (ex. `pediatrie.pdf`, `sante-publique.pdf`) |
 | `images/` | Couverture du livre de pédiatrie (page PÉDIATRIE), photo d'accueil et figures de l'exercice « appareil locomoteur » |
 | `.nojekyll` | Demande à GitHub Pages de servir les fichiers tels quels |
+| `recherche.js` + `recherche.css` | Barre de **recherche** de l'accueil : texte saisi, fichier / image ou photo (caméra). Liste les endroits où le mot ou le texte est mentionné (sujets D.E, exercices, cours, Mes cours, Sage-femme, fiches) avec un bouton « Ouvrir ». Le contenu est lu directement dans le site : un nouveau sujet ajouté au moteur D.E est trouvé automatiquement. Les réponses et explications ne sont pas indexées. Lecture des images, PDF, Word et ZIP : connexion Internet nécessaire |
 
 ## Mettre le site en ligne avec GitHub Pages
 

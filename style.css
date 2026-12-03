@@ -223,6 +223,7 @@ table.t th{background:var(--card);color:var(--acc)}
 
 .hbtn.cb{background:#1f7a8c;font-size:1.1rem;letter-spacing:.04em}
 .hbtn.sf{background:#8a3fa0;font-size:1.25rem;letter-spacing:.06em}
+.hbtn.rc{background:#0f766e;font-size:1.25rem;letter-spacing:.06em}
 
 .hbtn.ec{background:#7b3fa0;font-size:1.25rem;letter-spacing:.06em}
 #logoutBtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;z-index:60;display:flex;align-items:center;gap:6px;font:inherit;font-size:.72rem;font-weight:800;padding:6px 10px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#13233a;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer}
@@ -255,3 +256,7 @@ table.t th{background:var(--card);color:var(--acc)}
 
 .hbtn.sj{background:#c0392b;font-size:1.25rem;letter-spacing:.06em}
 .sjBody{padding:16px}.sjEmpty{text-align:center;opacity:.75;margin-top:40px}
+
+.hbtn.rv{background:#1e3a8a;font-size:1.25rem;letter-spacing:.06em;color:#fff;text-align:center}
+
+.hbtn.mo{background:#0e7490;font-size:1.25rem;letter-spacing:.06em;color:#fff;text-align:center}
