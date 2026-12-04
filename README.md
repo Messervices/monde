@@ -10,6 +10,7 @@ Site de préparation au diplôme d'État **IDE et SF** : exercices corrigés (QC
 | `style.css` | Mise en forme (accueil, sommaire, exercices, cours, schémas) |
 | `script.js` | Logique : navigation, correction des exercices, affichage des cours |
 | `access.js` | Codes d'accès (empreintes SHA-256) par licence, tarifs et contact de l'administrateur |
+| `acces-code.js` | **Accès par code des pages autonomes** `revision.html` (RÉVISION CHRONOMÉTRÉE) et `monitorage.html` (MONITORAGE), comme pour les sujets D.E BLANC : on peut travailler librement, le code n'est demandé qu'au moment de voir les corrections. Révision chronométrée : la réponse est enregistrée mais la correction, l'explication et le score ne s'affichent qu'avec un code valide (la fenêtre s'ouvre à la première validation et à l'écran des résultats, boutons « Saisir mon code » ensuite). Monitorage : la saisie, la méthode et les formules restent libres ; les onglets **Résultats** et **Analyse** demandent le code. Même mémorisation que le site (`infas_acces` dans le navigateur) : un code saisi sur une page est valable partout, et un code retiré de `access.js` cesse de fonctionner. Chargé après `access.js` dans les deux pages ; `AccesCode.has()` et `AccesCode.require(suite, message)` pour protéger une autre page autonome |
 | `generer-code.html` | Page de l'administrateur pour créer un nouveau code et son empreinte |
 | `data.js` | Sommaire (49 épreuves) et exercices corrigés (3 253 questions) |
 | `cours.js` | Cours rédigés (HTML + schémas SVG originaux) |
